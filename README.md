@@ -19,3 +19,9 @@ C, embedded programming, modular design, Make, testing
 
 ## Author
 Ayoub Chafi — Applied Artificial Intelligence, specialisation Embedded Systems
+
+## Signal filtering and states
+
+A moving-average filter smooths noisy readings. The filtered value drives
+a simple state machine: NORMAL, WARNING (above 28 C) and ALARM (above 32 C),
+like an LED warning on a microcontroller.
