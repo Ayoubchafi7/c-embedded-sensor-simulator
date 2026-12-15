@@ -25,3 +25,16 @@ Ayoub Chafi — Applied Artificial Intelligence, specialisation Embedded Systems
 A moving-average filter smooths noisy readings. The filtered value drives
 a simple state machine: NORMAL, WARNING (above 28 C) and ALARM (above 32 C),
 like an LED warning on a microcontroller.
+
+## Architecture
+
+```text
+sensor readings -> moving-average filter -> state machine -> LED warning
+```
+
+## Build and test
+
+```bash
+make && ./sensor
+make test
+```
