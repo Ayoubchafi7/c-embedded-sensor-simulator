@@ -1,6 +1,8 @@
 #ifndef SENSOR_H
 #define SENSOR_H
 
+#include "ring_buffer.h"
+
 #define HIGH_TEMP_C 28.0f
 #define FILTER_SIZE 5
 
@@ -10,11 +12,11 @@ typedef enum {
     STATE_ALARM
 } SensorState;
 
-/* Moving-average filter for noisy sensor values. */
+/* Moving-average filter for noisy sensor values. The last readings
+ * are kept in a ring buffer, so the filter uses a fixed amount of
+ * memory no matter how many readings arrive. */
 typedef struct {
-    float buffer[FILTER_SIZE];
-    int index;
-    int filled;
+    RingBuffer buffer;
 } MovingAverageFilter;
 
 float sensor_average(const float *values, int count);

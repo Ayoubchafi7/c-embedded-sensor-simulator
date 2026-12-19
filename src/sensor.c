@@ -12,17 +12,16 @@ int sensor_is_warning(float temperature_c) { return temperature_c > HIGH_TEMP_C;
 
 void filter_init(MovingAverageFilter *filter) {
     if (filter == NULL) return;
-    filter->index = 0;
-    filter->filled = 0;
-    for (int i = 0; i < FILTER_SIZE; i++) filter->buffer[i] = 0.0f;
+    ring_buffer_init(&filter->buffer, FILTER_SIZE);
 }
 
 float filter_update(MovingAverageFilter *filter, float value) {
     if (filter == NULL) return value;
-    filter->buffer[filter->index] = value;
-    filter->index = (filter->index + 1) % FILTER_SIZE;
-    if (filter->filled < FILTER_SIZE) filter->filled++;
-    return sensor_average(filter->buffer, filter->filled);
+    /* The ring buffer keeps only the last FILTER_SIZE readings and
+     * overwrites the oldest one, so the average always describes
+     * the recent readings instead of the whole history. */
+    ring_buffer_push(&filter->buffer, value);
+    return ring_buffer_average(&filter->buffer);
 }
 
 SensorState sensor_state(float temperature_c) {
