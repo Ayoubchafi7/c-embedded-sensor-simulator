@@ -1,9 +1,19 @@
 # C Embedded Sensor Simulator
 
-An embedded-style C project that simulates a temperature sensor, smooths
-the readings with a moving-average filter and drives a warning state
-machine — the same logic that would run on a microcontroller, tested on a
-normal computer without hardware.
+Simulated temperature sensor in C: ring buffer, moving-average filter
+and a NORMAL / WARNING / ALARM state machine.
+
+**In 30 seconds:** problem — raw sensor values jump around, but a
+warning decision needs a stable value and fixed memory. Result — only
+the last 5 readings are stored, no `malloc`, and the filtered value
+drives the state machine. Start — `make && ./sensor`, tests with
+`make test`.
+
+![Example output](docs/images/ring_buffer_output.png)
+
+**Design decision:** a fixed-size ring buffer instead of a growing
+list. Memory use stays constant however long the device runs; the
+trade-off is that older readings are overwritten on purpose.
 
 ## What it does
 
@@ -49,8 +59,6 @@ Reading 10: 30.0 C (filtered 32.1 C) -> ALARM LED ALARM
 Average: 28.5 C
 Ring buffer: 5 of 5 readings stored (oldest 31.0 C, newest 30.0 C)
 ```
-
-![Example output](docs/images/ring_buffer_output.png)
 
 ## Run tests
 
